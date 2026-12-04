@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "active-federated-inference"
+version = "0.0.1"
+description = "Federated Bayesian posterior inference with a GP surrogate (GPry) and differentially private log-likelihood-difference queries"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "gpry>=4.1",      # LGPL-3.0 (+ arXiv/bug-report conditions), used as a library dependency
+    "jax",
+    "numpyro",        # pooled-data NUTS ground truth
+    "h5py",           # needed by UltraNest, GPry's default MC sampler here
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end runs (GPry + NUTS), deselect with -m 'not slow'"]
